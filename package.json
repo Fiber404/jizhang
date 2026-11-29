@@ -1,6 +1,6 @@
 {
   "name": "jizhang",
-  "version": "2.9.0",
+  "version": "3.0.0",
   "description": "金币记账本：Q 版小账本主题的安卓记账 App / PWA，支持今日账单、日历明细、分类管理、折线图与环形图统计、预算提醒，数据只存本机。",
   "main": "server.js",
   "scripts": {

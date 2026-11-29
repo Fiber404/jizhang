@@ -12,20 +12,21 @@ android/local.properties
 android/capacitor-cordova-android-plugins/build/
 *.hprof
 
-# 旧版安装包（只保留根目录当前版本的 APK）
-鲸鱼记账-*.apk
-快速记账本-*.apk
+# 安装包（通过 GitHub Releases 分发，不入库）
+*.apk
+虚拟定位-v1.6.apk
 
-# 与本项目无关的目录/文件
+# 与本项目无关的目录
 adskip/
 virtualloc/
-虚拟定位-v1.6.apk
 .dsh-pilot/
 
-# 临时探针与浏览器缓存
+# 临时探针页与浏览器缓存
 _probe*.html
 _v*.html
-temp/edge-prof/
+_chart.html
+_shot.html
+temp/edge-prof*/
 
 # 系统文件
 .DS_Store
@@ -33,5 +34,6 @@ Thumbs.db
 desktop.ini
 *.log
 
-# �ύ��Ϣ��ʱ�ļ�
+# 提交信息临时文件
 .git-commit-msg.txt
+temp/.commit-msg.txt

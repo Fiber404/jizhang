@@ -490,6 +490,23 @@ body { display: flex; justify-content: center; }
 .line-tooltip-bar .inc { color: var(--income); }
 .line-tooltip-bar .exp { color: var(--primary-deep); }
 .line-hint { text-align: center; font-size: 11px; color: var(--ink-3); margin-top: 6px; }
+.line-clamp-hint { text-align: center; font-size: 11px; color: var(--ink-3); margin-top: 4px; }
+.line-tooltip-bar .lt-clamp { color: var(--ink-3); }
+
+/* 本月结余 */
+.balance-card {
+  margin-top: 12px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.balance-top { display: flex; align-items: baseline; justify-content: space-between; }
+.balance-label { font-size: 13px; color: var(--ink-2); }
+.balance-val { font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: .2px; }
+.balance-val.inc { color: var(--income); }
+.balance-val.exp { color: var(--danger); }
+.balance-sub { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; color: var(--ink-2); }
+.balance-sub b { font-variant-numeric: tabular-nums; color: var(--ink); }
+.balance-sub b.inc { color: var(--income); }
+.balance-sub b.exp { color: var(--primary-deep); }
 .chart-legend { display: flex; justify-content: center; gap: 18px; font-size: 12px; color: var(--ink-2); margin-top: 6px; }
 .chart-legend i { display: inline-block; width: 12px; height: 4px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
 

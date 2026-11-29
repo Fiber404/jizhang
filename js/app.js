@@ -102,7 +102,9 @@ const App = {
       document.querySelectorAll('.line-tabs button').forEach((b) => {
         b.classList.toggle('active', b.dataset.mode === this.state.lineMode);
       });
-      this.updateLineChart();
+      // 切换类型必须重绘折线本身（只更新指示线是画不出新曲线的）
+      const box = document.getElementById('line-chart-box');
+      if (box) box.innerHTML = this.lineChartHTML();
     },
     'go-budget'() { this.openBudget(); },
     'cat-mgr'() { this.openCatMgr(); },
@@ -535,6 +537,7 @@ const App = {
         <div class="line-chart-box" id="line-chart-box">${this.lineChartHTML()}</div>
         <div class="line-hint">滑动查看每日数据 · 点击跳转当日明细</div>
       </div>
+      ${this.balanceCardHTML(sum)}
       <div class="section-title">分类占比</div>
       <div class="card">
         <div class="chart-type-switch">
@@ -556,27 +559,56 @@ const App = {
     this.bindLineChart();
   },
 
+  // 本月结余卡片（放在「本月收支走势」下方）
+  balanceCardHTML(sum) {
+    const balance = sum.balance;
+    const cls = balance >= 0 ? 'inc' : 'exp';
+    const rate = sum.income > 0 ? Math.round(balance / sum.income * 100) : null;
+    return `<div class="card balance-card">
+      <div class="balance-top">
+        <span class="balance-label">本月结余</span>
+        <span class="balance-val ${cls}">${moneySigned(balance)}</span>
+      </div>
+      <div class="balance-sub">
+        <span>收入 <b class="inc">¥${U.fmtMoney(sum.income)}</b></span>
+        <span>支出 <b class="exp">¥${U.fmtMoney(sum.expense)}</b></span>
+        ${rate == null ? '' : `<span>结余率 <b>${rate}%</b></span>`}
+      </div>
+    </div>`;
+  },
+
   // ---------- 折线图交互 ----------
   lineChartHTML() {
     const data = this.state.lineData;
     const mode = this.state.lineMode;
+    const scale = Charts.lineScale(data, mode);
     const svg = Charts.lineChart(data, { w: 320, h: 180, mode });
     const left = Charts.lineHighlightPct(data, this.state.lineHighlight);
+    const clampHint = scale.count > 0 ? (() => {
+      const bits = [];
+      if (scale.upCount) bits.push(`${scale.upCount} 天偏高`);
+      if (scale.downCount) bits.push(`${scale.downCount} 天偏低`);
+      return `<div class="line-clamp-hint">${scale.upCount ? '▲' : '▼'} 已压缩 ${bits.join('、')}的金额，点按可看真实数字</div>`;
+    })() : '';
     return `<div class="line-chart">
       ${svg}
       <div class="line-marker" style="left:${left.toFixed(1)}%"></div>
     </div>
-    <div class="line-tooltip-bar">${this.lineTooltipHTML(this.state.lineData[this.state.lineHighlight])}</div>`;
+    <div class="line-tooltip-bar">${this.lineTooltipHTML(this.state.lineData[this.state.lineHighlight])}</div>${clampHint}`;
   },
 
   lineTooltipHTML(d) {
     if (!d) return '';
     const net = d.inc - d.exp;
     const netCls = net >= 0 ? 'inc' : 'exp';
+    const scale = Charts.lineScale(this.state.lineData, this.state.lineMode);
+    const v = Charts.lineVal(d, this.state.lineMode);
+    const clamped = v > scale.top || v < scale.bottom;
     return `<span class="lt-date">${U.dayLabel(d.date)} ${U.weekdayCN(d.date)}</span>
       <span class="lt-item">总收支 <b class="${netCls}">${moneySigned(net)}</b></span>
       <span class="lt-item">收入 <b class="inc">¥${U.fmtMoney(d.inc)}</b></span>
-      <span class="lt-item">支出 <b class="exp">¥${U.fmtMoney(d.exp)}</b></span>`;
+      <span class="lt-item">支出 <b class="exp">¥${U.fmtMoney(d.exp)}</b></span>
+      ${clamped ? `<span class="lt-clamp">${v > scale.top ? '▲' : '▼'} 图中已压平</span>` : ''}`;
   },
 
   updateLineChart() {
@@ -660,7 +692,7 @@ const App = {
         <div class="menu-item danger" data-action="clear"><span class="mi-ico">🗑️</span>清空全部数据<span class="mi-arrow">›</span></div>
       </div>
       <input id="import-file" type="file" accept="application/json,.json" hidden>
-      <div class="about">金币记账本 · v2.9<br>数据仅保存在本机，请定期导出备份</div>
+      <div class="about">金币记账本 · v3.0<br>数据仅保存在本机，请定期导出备份</div>
     `;
   },
 
