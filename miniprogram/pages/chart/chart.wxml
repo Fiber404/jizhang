@@ -1,0 +1,116 @@
+<view class="page">
+  <view class="topbar" style="padding-top:{{statusBar}}px">
+    <view class="topbar-row">
+      <view class="topbar-title">统计</view>
+      <view class="month-nav">
+        <view class="nav-btn" data-delta="-1" bindtap="switchMonth">‹</view>
+        <text class="month-text">{{monthLabel}}</text>
+        <view class="nav-btn" data-delta="1" bindtap="switchMonth">›</view>
+      </view>
+    </view>
+  </view>
+
+  <scroll-view class="view" scroll-y enable-flex>
+    <!-- 预算 -->
+    <view wx:if="{{budgetShow}}" class="card budget-card">
+      <view class="budget-top">
+        <text>本月预算</text>
+        <text><text class="b">¥{{budgetUsedText}}</text> / ¥{{budgetTotalText}}</text>
+      </view>
+      <view class="budget-bar">
+        <view class="budget-fill {{budgetOver ? 'over' : ''}}" style="width:{{budgetPct}}%"></view>
+      </view>
+      <view class="budget-tip">{{budgetTip}}</view>
+    </view>
+
+    <!-- 本月收支走势 -->
+    <view class="section-title">本月收支走势</view>
+    <view class="card">
+      <view class="line-tabs">
+        <view class="lt-btn {{lineMode === 'net' ? 'active' : ''}}" data-mode="net" bindtap="switchLineMode">总收支</view>
+        <view class="lt-btn {{lineMode === 'income' ? 'active' : ''}}" data-mode="income" bindtap="switchLineMode">收入</view>
+        <view class="lt-btn {{lineMode === 'expense' ? 'active' : ''}}" data-mode="expense" bindtap="switchLineMode">支出</view>
+      </view>
+
+      <canvas
+        type="2d"
+        id="lineCanvas"
+        class="line-canvas"
+        bindtouchstart="onLineStart"
+        bindtouchmove="onLineMove"
+        bindtouchend="onLineEnd"
+      ></canvas>
+
+      <view wx:if="{{lineTipFilled}}" class="line-tooltip-bar">
+        <text class="lt-date">{{tipDate}}</text>
+        <text class="lt-item">总收支 <text class="b {{tipNetCls}}">{{tipNet}}</text></text>
+        <text class="lt-item">收入 <text class="b inc">{{tipInc}}</text></text>
+        <text class="lt-item">支出 <text class="b exp">{{tipExp}}</text></text>
+        <text wx:if="{{tipClamp}}" class="lt-clamp">{{tipClamp}}</text>
+      </view>
+
+      <view wx:if="{{clampHint}}" class="line-clamp-hint">{{clampHint}}</view>
+      <view class="line-hint">滑动查看每日数据 · 点击跳转当日明细</view>
+    </view>
+
+    <!-- 本月结余 -->
+    <view class="card balance-card">
+      <view class="balance-top">
+        <text class="balance-label">本月结余</text>
+        <text class="balance-val {{balanceCls}}">{{balanceText}}</text>
+      </view>
+      <view class="balance-sub">
+        <text>收入 <text class="b inc">¥{{balanceIncome}}</text></text>
+        <text>支出 <text class="b exp">¥{{balanceExpense}}</text></text>
+        <text wx:if="{{balanceRate}}">结余率 <text class="b">{{balanceRate}}</text></text>
+      </view>
+    </view>
+
+    <!-- 分类占比 -->
+    <view class="section-title">分类占比</view>
+    <view class="card">
+      <view class="chart-type-switch">
+        <view class="cts-btn {{chartType === 'expense' ? 'active' : ''}}" data-type="expense" bindtap="switchChartType">支出</view>
+        <view class="cts-btn {{chartType === 'income' ? 'active' : ''}}" data-type="income" bindtap="switchChartType">收入</view>
+      </view>
+
+      <view class="donut-wrap">
+        <canvas type="2d" id="donutCanvas" class="donut-canvas"></canvas>
+        <view class="donut-center">
+          <text class="dc-label">{{centerLabel}}</text>
+          <text class="dc-val">¥{{centerValue}}</text>
+        </view>
+      </view>
+
+      <view wx:if="{{legend.length}}" class="legend">
+        <view wx:for="{{legend}}" wx:key="id" class="legend-row">
+          <view class="lg-dot" style="background:{{item.color}}"></view>
+          <text class="lg-name">{{item.icon}} {{item.name}}</text>
+          <text class="lg-pct">{{item.pct}}</text>
+          <text class="lg-val">{{item.value}}</text>
+        </view>
+      </view>
+      <view wx:else class="legend-empty">{{legendEmpty}}</view>
+    </view>
+
+    <!-- 近 6 个月趋势 -->
+    <view class="section-title">近6个月趋势</view>
+    <view class="card">
+      <view class="bars">
+        <view wx:for="{{bars}}" wx:key="month" class="bar-col">
+          <view class="bar-area">
+            <view class="bar exp" style="height:{{item.expH}}%"></view>
+            <view class="bar inc" style="height:{{item.incH}}%"></view>
+          </view>
+          <text class="bar-label">{{item.month}}</text>
+        </view>
+      </view>
+      <view class="bar-legend">
+        <view class="lg"><view class="dot primary"></view><text>支出</text></view>
+        <view class="lg"><view class="dot income"></view><text>收入</text></view>
+      </view>
+    </view>
+
+    <view class="view-pad"></view>
+  </scroll-view>
+</view>

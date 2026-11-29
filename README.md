@@ -2,9 +2,10 @@
 
 一只小账本陪你一起记账的记账应用，采用**深海蓝**主题配色：深海蓝 + 浅蓝 + 白 + 樱花粉、圆角卡片，吉祥物是可爱的 **Q 版记账本**（奶油底 + 薄荷绿书皮 + 金硬币 + 铅笔，见 `temp/007.jpg`）。
 
-提供两种形态：
+提供三种形态：
 - **安卓 APP**（APK 安装包，可直接装到手机）
 - **PWA 网页版**（浏览器打开即用，可「添加到主屏幕」）
+- **微信小程序**（`miniprogram/`，用微信开发者工具导入即可运行；打包好的 `金币记账本-小程序.zip` 解压后直接导入）
 
 ## 功能
 
@@ -56,6 +57,24 @@ node server.js
 
 浏览器打开 **http://127.0.0.1:4173/** 即可使用。手机 Chrome / Edge 打开后点菜单 →「添加到主屏幕」即可当 App 用（离线 + 安装需 `localhost` 或 HTTPS）。
 
+## 微信小程序
+
+小程序在同仓库的 `miniprogram/` 目录，是原生小程序（WXML/WXSS/JS + Canvas 2D），**不依赖任何 npm 包、不需要服务器**。
+
+导入步骤：
+
+1. 微信开发者工具 → 「小程序」→「导入项目」
+2. 目录选 `miniprogram/`（或解压 `金币记账本-小程序.zip` 后的 `金币记账本小程序/`）
+3. AppID 填自己的（只在电脑上看效果可保持默认 `touristappid` 游客模式）
+
+详细说明见 [`miniprogram/README.md`](miniprogram/README.md)。
+
+```bash
+node tools/check-miniprogram.mjs   # 自检：JSON / 页面文件 / WXML 闭合 / 图片引用 / 包体
+node tools/check-bindings.mjs      # 自检：WXML 绑定与 JS 数据是否对得上
+node tools/pack-miniprogram.mjs    # 打包成可直接导入的 zip
+```
+
 ## 项目结构
 
 ```
@@ -69,6 +88,8 @@ jizhang/
 ├── 金币记账本-v3.0.apk        构建产物（安装包）
 ├── www/                    Capacitor 打包用的 web 资产
 ├── android/                Capacitor 生成的安卓工程
+├── miniprogram/            微信小程序（原生 WXML/WXSS/JS，可单独导入开发者工具）
+├── 金币记账本-小程序.zip      小程序打包（解压后直接导入）
 ├── css/style.css           全部样式
 ├── js/
 │   ├── utils.js            金额/日期等工具函数
@@ -78,6 +99,9 @@ jizhang/
 ├── icons/                  应用图标 + 吉祥物（PNG）
 └── tools/
     ├── sync-www.mjs          把根目录源码镜像到 www/（清残留文件）
+    ├── check-miniprogram.mjs 小程序自检（JSON/页面/WXML/图片/包体）
+    ├── check-bindings.mjs     小程序 WXML 绑定自检
+    ├── pack-miniprogram.mjs   把 miniprogram/ 打包成可导入的 zip
     ├── gen-mascot-007.mjs    从 temp/007.jpg 抠出吉祥物 + 生成全部图标/启动屏（当前使用）
     ├── gen-icons.mjs         PWA 图标 PNG 生成脚本（旧版手绘鲸鱼）
     └── gen-android-icons.mjs 安卓图标/启动屏生成脚本（旧版手绘鲸鱼）

@@ -1,0 +1,32 @@
+<view class="page">
+  <view class="navbar" style="padding-top:{{statusBar}}px">
+    <view class="nav-back" bindtap="goBack">‹</view>
+    <view class="nav-title">分类管理</view>
+  </view>
+
+  <view class="cat-type-switch">
+    <view class="cts-btn {{type === 'expense' ? 'active' : ''}}" data-type="expense" bindtap="switchType">支出分类</view>
+    <view class="cts-btn {{type === 'income' ? 'active' : ''}}" data-type="income" bindtap="switchType">收入分类</view>
+  </view>
+
+  <scroll-view class="view" scroll-y enable-flex>
+    <view class="card cat-mgr-card">
+      <view wx:for="{{list}}" wx:key="id" class="cat-mgr-row">
+        <view class="cat-badge" style="background:{{item.bg}}">{{item.icon}}</view>
+        <view class="cm-name">
+          {{item.name}}
+          <text wx:if="{{item.custom}}" class="cm-tag">自定义</text>
+        </view>
+        <view class="cm-ops">
+          <view class="cm-btn {{item.first ? 'disabled' : ''}}" data-id="{{item.id}}" data-dir="up" bindtap="move">↑</view>
+          <view class="cm-btn {{item.last ? 'disabled' : ''}}" data-id="{{item.id}}" data-dir="down" bindtap="move">↓</view>
+          <view wx:if="{{item.custom}}" class="cm-btn del" data-id="{{item.id}}" data-name="{{item.name}}" bindtap="remove">✕</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="btn-primary cat-add-btn" bindtap="addNew">＋ 新增{{typeLabel}}分类</view>
+    <view class="cat-tip">用 ↑ ↓ 调整顺序；默认分类不可删除，自定义分类可删除。</view>
+    <view class="view-pad"></view>
+  </scroll-view>
+</view>

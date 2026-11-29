@@ -1,0 +1,66 @@
+<view class="page">
+  <view class="topbar" style="padding-top:{{statusBar}}px">
+    <view class="topbar-row">
+      <view class="topbar-title">明细</view>
+      <view class="month-nav">
+        <view class="nav-btn" data-delta="-1" bindtap="shiftMonth">‹</view>
+        <text class="month-text">{{monthLabel}}</text>
+        <view class="nav-btn" data-delta="1" bindtap="shiftMonth">›</view>
+      </view>
+    </view>
+  </view>
+
+  <scroll-view class="view" scroll-y enable-flex>
+    <view class="calendar">
+      <view class="cal-week">
+        <view class="cw" wx:for="{{weekLabels}}" wx:key="*this">{{item}}</view>
+      </view>
+      <view class="cal-grid">
+        <view
+          wx:for="{{cells}}"
+          wx:key="key"
+          class="cal-cell {{item.empty ? 'empty' : ''}} {{item.isToday ? 'today' : ''}} {{item.selected ? 'selected' : ''}}"
+          data-date="{{item.date}}"
+          bindtap="pickDay"
+        >
+          <block wx:if="{{!item.empty}}">
+            <text class="cal-day">{{item.day}}</text>
+            <text wx:if="{{item.expText}}" class="cal-exp">{{item.expText}}</text>
+            <text wx:if="{{item.incText}}" class="cal-inc">{{item.incText}}</text>
+          </block>
+        </view>
+      </view>
+      <view class="cal-legend">
+        <view class="lg"><view class="dot" style="background:#2A3B6B"></view><text>支出</text></view>
+        <view class="lg"><view class="dot" style="background:#22A06B"></view><text>收入</text></view>
+      </view>
+    </view>
+
+    <view class="day-detail">
+      <view class="dd-head">
+        <view class="dd-title">{{selTitle}}</view>
+        <view class="dd-add" bindtap="addForDate">＋ 记一笔</view>
+      </view>
+
+      <view wx:if="{{selRecords.length}}" class="record-list">
+        <view
+          wx:for="{{selRecords}}"
+          wx:key="id"
+          class="record-item"
+          data-id="{{item.id}}"
+          bindtap="openRecord"
+        >
+          <view class="cat-badge" style="background:{{item.bg}}">{{item.icon}}</view>
+          <view class="record-main">
+            <view class="record-name">{{item.name}}</view>
+            <view wx:if="{{item.note}}" class="record-note">{{item.note}}</view>
+          </view>
+          <view class="record-amount {{item.cls}}">{{item.amountText}}</view>
+        </view>
+      </view>
+      <view wx:else class="dd-empty">当天没有记录</view>
+    </view>
+
+    <view class="view-pad"></view>
+  </scroll-view>
+</view>

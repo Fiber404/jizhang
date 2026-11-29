@@ -1,0 +1,33 @@
+<view class="page">
+  <view class="navbar" style="padding-top:{{statusBar}}px">
+    <view class="nav-back" bindtap="goBack">‹</view>
+    <view class="nav-title">导入数据</view>
+  </view>
+
+  <scroll-view class="view" scroll-y enable-flex>
+    <view class="card">
+      <view class="bk-tip">
+        把备份的 JSON 内容粘贴到下面，点「导入」即可恢复。当前本机有 {{count}} 条记录，导入会覆盖现有数据。
+      </view>
+      <textarea
+        class="bk-input"
+        value="{{text}}"
+        placeholder='粘贴形如 {"records":[...],"settings":{...}} 的备份内容'
+        maxlength="-1"
+        bindinput="onInput"
+      />
+      <view class="bk-ops">
+        <view class="btn-secondary" bindtap="pasteCurrent">填入当前数据</view>
+        <view class="btn-secondary" bindtap="clearInput">清空</view>
+      </view>
+    </view>
+
+    <view class="btn-primary bk-import" bindtap="importData">导入</view>
+
+    <view class="bk-note">
+      · 导出：在「我的 → 导出数据」把 JSON 复制到剪贴板<br />
+      · 备份内容只含本地记录，不含任何账号信息
+    </view>
+    <view class="view-pad"></view>
+  </scroll-view>
+</view>

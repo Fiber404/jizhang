@@ -1,0 +1,53 @@
+<view class="page">
+  <view class="topbar" style="padding-top:{{statusBar}}px">
+    <view class="topbar-row">
+      <view class="topbar-title">我的</view>
+    </view>
+  </view>
+
+  <scroll-view class="view" scroll-y enable-flex>
+    <view class="mine-head">
+      <image class="mascot" src="/images/mascot.png" mode="aspectFit" />
+      <view>
+        <view class="mine-name">金币记账本</view>
+        <view class="mine-sub">小账本陪你一起记账~</view>
+      </view>
+    </view>
+
+    <view class="menu">
+      <view class="menu-item" bindtap="goCategory">
+        <text class="mi-ico">🗂️</text>
+        <text>分类管理</text>
+        <text class="mi-arrow">›</text>
+      </view>
+      <view class="menu-item" bindtap="goBudget">
+        <text class="mi-ico">🎯</text>
+        <text>每月预算</text>
+        <text class="mi-value">{{budgetText}}</text>
+        <text class="mi-arrow">›</text>
+      </view>
+      <view class="menu-item" bindtap="exportData">
+        <text class="mi-ico">📤</text>
+        <text>导出数据</text>
+        <text class="mi-arrow">›</text>
+      </view>
+      <view class="menu-item" bindtap="goBackup">
+        <text class="mi-ico">📥</text>
+        <text>导入数据</text>
+        <text class="mi-arrow">›</text>
+      </view>
+      <view class="menu-item danger" bindtap="clearAll">
+        <text class="mi-ico">🗑️</text>
+        <text>清空全部数据</text>
+        <text class="mi-arrow">›</text>
+      </view>
+    </view>
+
+    <view class="about">
+      金币记账本 · v{{version}}<br />
+      已有 {{recordCount}} 条记录，数据仅保存在本机
+    </view>
+
+    <view class="view-pad"></view>
+  </scroll-view>
+</view>

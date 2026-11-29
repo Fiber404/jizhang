@@ -1,0 +1,82 @@
+<view class="page page-add">
+  <view class="topbar" style="padding-top:{{statusBar}}px">
+    <view class="topbar-row">
+      <view class="topbar-title">{{editingId ? '编辑记账' : '记一笔'}}</view>
+    </view>
+  </view>
+
+  <view class="add-layout">
+    <scroll-view class="add-top" scroll-y enable-flex>
+      <view class="type-switch">
+        <view
+          class="ts-btn {{type === 'expense' ? 'active expense' : ''}}"
+          data-type="expense"
+          bindtap="switchType"
+        >支出</view>
+        <view
+          class="ts-btn {{type === 'income' ? 'active income' : ''}}"
+          data-type="income"
+          bindtap="switchType"
+        >收入</view>
+      </view>
+
+      <view class="cat-grid">
+        <view
+          wx:for="{{cats}}"
+          wx:key="id"
+          class="cat-item"
+          data-id="{{item.id}}"
+          bindtap="pickCategory"
+        >
+          <view class="cat-ico {{item.selected ? 'selected' : ''}}" style="background:{{item.bg}}">{{item.icon}}</view>
+          <text class="cat-name {{item.selected ? 'selected' : ''}}">{{item.name}}</text>
+        </view>
+      </view>
+
+      <view class="cat-manage-entry" bindtap="openCatMgr">🗂️ 分类管理 ›</view>
+
+      <view class="field-row">
+        <text class="field-label">备注</text>
+        <input
+          class="field-input"
+          type="text"
+          maxlength="30"
+          placeholder="写点什么…"
+          placeholder-class="ph"
+          value="{{note}}"
+          bindinput="onNote"
+        />
+      </view>
+
+      <view class="field-row">
+        <text class="field-label">日期</text>
+        <picker mode="date" value="{{date}}" bindchange="onDate">
+          <view class="field-input picker-value">{{date}}</view>
+        </picker>
+      </view>
+
+      <view class="add-pad"></view>
+    </scroll-view>
+
+    <view class="add-bottom">
+      <view class="amount-panel">
+        <view class="amount-display">
+          <text class="yen">¥</text>
+          <text class="{{amountStr === '' ? 'empty-hint' : 'val'}}">{{amountText}}</text>
+        </view>
+        <view class="keypad">
+          <view
+            wx:for="{{keypad}}"
+            wx:key="*this"
+            class="key {{item === 'back' ? 'key-bs' : ''}}"
+            data-key="{{item}}"
+            bindtap="pressKey"
+          >{{item === 'back' ? '⌫' : item}}</view>
+        </view>
+      </view>
+      <view class="save-bar">
+        <view class="btn-save {{type}}" bindtap="save">保存</view>
+      </view>
+    </view>
+  </view>
+</view>

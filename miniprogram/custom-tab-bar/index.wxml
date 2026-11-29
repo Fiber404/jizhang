@@ -1,0 +1,17 @@
+<view class="tabbar">
+  <view
+    wx:for="{{list}}"
+    wx:key="text"
+    class="tab {{selected === index ? 'active' : ''}} {{item.center ? 'tab-center' : ''}}"
+    data-index="{{index}}"
+    bindtap="onTap"
+  >
+    <view wx:if="{{item.center}}" class="tab-add">
+      <text class="tab-add-icon">{{item.icon}}</text>
+    </view>
+    <block wx:else>
+      <text class="tab-icon">{{item.icon}}</text>
+      <text class="tab-label">{{item.text}}</text>
+    </block>
+  </view>
+</view>

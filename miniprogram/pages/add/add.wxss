@@ -1,0 +1,243 @@
+/* 记一笔：顶部可滚动分类区 + 底部固定键盘区 */
+.page-add {
+  height: 100vh;
+  overflow: hidden;
+}
+
+.add-layout {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: calc(110rpx + env(safe-area-inset-bottom));
+}
+
+.add-top {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 4rpx 32rpx 0;
+}
+
+.add-pad {
+  height: 20rpx;
+}
+
+.type-switch {
+  display: flex;
+  gap: 10rpx;
+  background: var(--card);
+  border-radius: 999rpx;
+  padding: 8rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 8rpx 24rpx rgba(42, 59, 107, 0.07);
+}
+
+.ts-btn {
+  flex: 1;
+  text-align: center;
+  padding: 16rpx 0;
+  border-radius: 999rpx;
+  font-size: 28rpx;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+.ts-btn.active {
+  color: #fff;
+}
+
+.ts-btn.active.expense {
+  background: var(--primary);
+}
+
+.ts-btn.active.income {
+  background: var(--income);
+}
+
+.cat-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18rpx 0;
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 24rpx 12rpx;
+  box-shadow: 0 12rpx 40rpx rgba(42, 59, 107, 0.08);
+}
+
+.cat-item {
+  width: 25%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.cat-ico {
+  width: 92rpx;
+  height: 92rpx;
+  border-radius: 28rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 44rpx;
+  transition: transform 0.15s;
+}
+
+.cat-ico.selected {
+  transform: scale(1.1);
+  outline: 5rpx solid var(--primary);
+  outline-offset: 4rpx;
+}
+
+.cat-name {
+  font-size: 22rpx;
+  color: var(--ink-2);
+}
+
+.cat-name.selected {
+  color: var(--primary-deep);
+  font-weight: 700;
+}
+
+.cat-manage-entry {
+  margin-top: 24rpx;
+  padding: 22rpx 0;
+  text-align: center;
+  border-radius: 20rpx;
+  background: var(--primary-soft);
+  color: var(--primary-deep);
+  font-size: 26rpx;
+  font-weight: 700;
+}
+
+.cat-manage-entry:active {
+  background: #DDE5F5;
+}
+
+.field-row {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  background: var(--card);
+  border-radius: 20rpx;
+  padding: 22rpx 24rpx;
+  margin-top: 20rpx;
+  box-shadow: 0 8rpx 24rpx rgba(42, 59, 107, 0.06);
+}
+
+.field-row .field-label {
+  width: 90rpx;
+  font-size: 28rpx;
+  color: var(--ink-2);
+  flex: 0 0 auto;
+}
+
+.field-row .field-input {
+  flex: 1 1 auto;
+  font-size: 28rpx;
+  color: var(--ink);
+}
+
+.field-row .picker-value {
+  padding: 4rpx 0;
+}
+
+.field-row .ph {
+  color: var(--ink-3);
+}
+
+/* 底部键盘 */
+.add-bottom {
+  flex: 0 0 auto;
+  padding: 18rpx 32rpx 0;
+  background: var(--bg);
+  border-top: 1rpx solid var(--line);
+  box-shadow: 0 -10rpx 30rpx rgba(42, 59, 107, 0.07);
+  border-radius: 32rpx 32rpx 0 0;
+}
+
+.amount-panel {
+  background: var(--card);
+  border-radius: 24rpx;
+  padding: 18rpx 20rpx 20rpx;
+  box-shadow: 0 10rpx 30rpx rgba(42, 59, 107, 0.08);
+}
+
+.amount-display {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 10rpx;
+  padding: 8rpx 10rpx 16rpx;
+}
+
+.amount-display .yen {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+.amount-display .val {
+  font-size: 64rpx;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.amount-display .empty-hint {
+  font-size: 64rpx;
+  font-weight: 700;
+  color: var(--ink-3);
+}
+
+.keypad {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14rpx;
+}
+
+.key {
+  width: calc((100% - 28rpx) / 3);
+  height: 92rpx;
+  line-height: 92rpx;
+  text-align: center;
+  border-radius: 22rpx;
+  background: #F2F5FC;
+  font-size: 38rpx;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.key:active {
+  background: var(--primary-soft);
+  color: var(--primary-deep);
+}
+
+.key.key-bs {
+  font-size: 34rpx;
+  color: var(--ink-2);
+}
+
+.save-bar {
+  padding: 18rpx 0 20rpx;
+}
+
+.btn-save {
+  height: 96rpx;
+  line-height: 96rpx;
+  text-align: center;
+  border-radius: 24rpx;
+  background: var(--primary);
+  color: #fff;
+  font-size: 32rpx;
+  font-weight: 800;
+  box-shadow: 0 12rpx 30rpx rgba(42, 59, 107, 0.3);
+}
+
+.btn-save.income {
+  background: var(--income);
+  box-shadow: 0 12rpx 30rpx rgba(34, 160, 107, 0.3);
+}
+
+.btn-save:active {
+  opacity: 0.9;
+}

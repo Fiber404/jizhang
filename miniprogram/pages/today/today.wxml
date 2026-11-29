@@ -1,0 +1,55 @@
+<view class="page">
+  <view class="topbar" style="padding-top:{{statusBar}}px">
+    <view class="topbar-row">
+      <view class="topbar-title">
+        <image class="mini-mascot" src="/images/mascot.png" mode="aspectFit" />
+        <text>金币记账本</text>
+      </view>
+    </view>
+  </view>
+
+  <scroll-view class="view" scroll-y enable-flex>
+    <view class="today-date">{{dateLabel}} {{weekday}}<text class="small">今天</text></view>
+
+    <view class="summary-card">
+      <image class="deco" src="/images/mascot.png" mode="aspectFit" />
+      <view class="summary-label">今日支出</view>
+      <view class="summary-big">¥{{expenseText}}</view>
+      <view class="summary-sub">
+        <text>收入 <text class="b">¥{{incomeText}}</text></text>
+        <text>结余 <text class="b">{{balanceText}}</text></text>
+      </view>
+    </view>
+
+    <block wx:if="{{records.length}}">
+      <view class="day-group">
+        <view class="record-list">
+          <view
+            wx:for="{{records}}"
+            wx:key="id"
+            class="record-item"
+            data-id="{{item.id}}"
+            bindtap="openRecord"
+          >
+            <view class="cat-badge" style="background:{{item.bg}}">{{item.icon}}</view>
+            <view class="record-main">
+              <view class="record-name">{{item.name}}</view>
+              <view wx:if="{{item.note}}" class="record-note">{{item.note}}</view>
+            </view>
+            <view class="record-amount {{item.cls}}">{{item.amountText}}</view>
+          </view>
+        </view>
+      </view>
+    </block>
+
+    <block wx:else>
+      <view class="empty-state">
+        <image class="mascot" src="/images/mascot.png" mode="aspectFit" />
+        <view class="tip">{{tip}}</view>
+        <view class="btn-ghost" bindtap="goAdd">记第一笔</view>
+      </view>
+    </block>
+
+    <view class="view-pad"></view>
+  </scroll-view>
+</view>

@@ -1,0 +1,50 @@
+<view class="page">
+  <view class="navbar" style="padding-top:{{statusBar}}px">
+    <view class="nav-back" bindtap="goBack">‹</view>
+    <view class="nav-title">新增{{typeLabel}}分类</view>
+  </view>
+
+  <scroll-view class="view" scroll-y enable-flex>
+    <view class="card">
+      <view class="nc-preview">
+        <view class="nc-icon" style="background:{{color}}1F">{{icon}}</view>
+        <view class="nc-name">{{name || '未命名分类'}}</view>
+      </view>
+
+      <view class="nc-label">分类名称</view>
+      <input
+        class="nc-input"
+        value="{{name}}"
+        placeholder="例如：奶茶、话费、健身"
+        maxlength="8"
+        bindinput="onName"
+      />
+
+      <view class="nc-label">选择图标</view>
+      <view class="icon-grid">
+        <view
+          wx:for="{{icons}}"
+          wx:key="*this"
+          class="icon-cell {{item === icon ? 'active' : ''}}"
+          data-icon="{{item}}"
+          bindtap="pickIcon"
+        >{{item}}</view>
+      </view>
+
+      <view class="nc-label">选择颜色</view>
+      <view class="color-row">
+        <view
+          wx:for="{{colors}}"
+          wx:key="*this"
+          class="color-dot {{item === color ? 'active' : ''}}"
+          style="background:{{item}}"
+          data-color="{{item}}"
+          bindtap="pickColor"
+        ></view>
+      </view>
+    </view>
+
+    <view class="btn-primary nc-save {{canSave ? '' : 'disabled'}}" bindtap="save">保存分类</view>
+    <view class="view-pad"></view>
+  </scroll-view>
+</view>

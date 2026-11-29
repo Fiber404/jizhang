@@ -1,0 +1,58 @@
+/* 账单详情 */
+.cat-badge.big {
+  width: 132rpx;
+  height: 132rpx;
+  border-radius: 40rpx;
+  font-size: 64rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 20rpx auto 24rpx;
+}
+
+.record-detail {
+  text-align: center;
+  padding: 40rpx 30rpx;
+}
+
+.rd-amount {
+  font-size: 62rpx;
+  font-weight: 800;
+  margin-bottom: 18rpx;
+}
+
+.rd-amount.expense {
+  color: var(--primary-deep);
+}
+
+.rd-amount.income {
+  color: var(--income);
+}
+
+.rd-meta {
+  font-size: 26rpx;
+  color: var(--ink-2);
+  margin-top: 8rpx;
+}
+
+.actions {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 32rpx;
+}
+
+.actions .btn-secondary,
+.actions .btn-primary,
+.actions .btn-danger {
+  flex: 1;
+  text-align: center;
+  padding: 26rpx 0;
+  border-radius: 999rpx;
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.btn-danger {
+  background: #FDECEC;
+  color: var(--danger);
+}

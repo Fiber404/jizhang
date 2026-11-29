@@ -1,0 +1,25 @@
+<view class="page">
+  <view class="navbar" style="padding-top:{{statusBar}}px">
+    <view class="nav-back" bindtap="goBack">‹</view>
+    <view class="nav-title">账单详情</view>
+  </view>
+
+  <scroll-view class="view" scroll-y enable-flex>
+    <block wx:if="{{found}}">
+      <view class="card record-detail">
+        <view class="cat-badge big" style="background:{{bg}}">{{icon}}</view>
+        <view class="rd-amount {{cls}}">{{amountText}}</view>
+        <view class="rd-meta">{{name}}<block wx:if="{{note}}"> · {{note}}</block></view>
+        <view class="rd-meta">{{dateText}}</view>
+      </view>
+
+      <view class="actions">
+        <view class="btn-secondary" bindtap="goBack">关闭</view>
+        <view class="btn-primary" bindtap="edit">编辑</view>
+        <view class="btn-danger" bindtap="remove">删除</view>
+      </view>
+    </block>
+
+    <view wx:else class="dd-empty">记录不存在或已被删除</view>
+  </scroll-view>
+</view>

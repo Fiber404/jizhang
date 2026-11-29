@@ -1,0 +1,106 @@
+/* 分类管理 */
+.cat-type-switch {
+  display: flex;
+  gap: 14rpx;
+  padding: 10rpx 32rpx 6rpx;
+}
+
+.cts-btn {
+  flex: 1;
+  text-align: center;
+  padding: 18rpx 0;
+  border-radius: 999rpx;
+  background: #F2F5FC;
+  font-size: 28rpx;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+.cts-btn.active {
+  background: var(--primary);
+  color: #fff;
+}
+
+.cat-mgr-card {
+  padding: 8rpx 24rpx;
+}
+
+.cat-mgr-row {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  padding: 22rpx 0;
+  border-bottom: 1rpx solid var(--line);
+}
+
+.cat-mgr-row:last-child {
+  border-bottom: none;
+}
+
+.cat-mgr-row .cat-badge {
+  width: 68rpx;
+  height: 68rpx;
+  border-radius: 22rpx;
+  font-size: 34rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.cm-name {
+  flex: 1;
+  font-size: 30rpx;
+  color: var(--ink);
+}
+
+.cm-tag {
+  margin-left: 12rpx;
+  font-size: 20rpx;
+  color: var(--primary);
+  background: var(--primary-soft);
+  border-radius: 8rpx;
+  padding: 2rpx 10rpx;
+}
+
+.cm-ops {
+  display: flex;
+  gap: 12rpx;
+}
+
+.cm-btn {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 18rpx;
+  background: #F2F5FC;
+  color: var(--ink-2);
+  font-size: 28rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cm-btn.disabled {
+  opacity: 0.3;
+}
+
+.cm-btn.del {
+  background: #FDECEC;
+  color: var(--danger);
+}
+
+.cat-add-btn {
+  margin: 28rpx 32rpx 0;
+  text-align: center;
+  padding: 26rpx 0;
+  border-radius: 999rpx;
+}
+
+.cat-tip {
+  text-align: center;
+  font-size: 22rpx;
+  color: var(--ink-3);
+  margin-top: 20rpx;
+  padding: 0 40rpx;
+  line-height: 1.6;
+}
