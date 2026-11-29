@@ -34,6 +34,9 @@ Thumbs.db
 desktop.ini
 *.log
 
+# 微信开发者工具的本机私有配置（含本机编译设置，不应入库）
+miniprogram/project.private.config.json
+
 # 提交信息临时文件
 .git-commit-msg.txt
 temp/.commit-msg.txt
