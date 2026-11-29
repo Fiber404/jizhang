@@ -65,7 +65,7 @@ node server.js
 
 1. 微信开发者工具 → 「小程序」→「导入项目」
 2. 目录选 `miniprogram/`（或解压 `金币记账本-小程序.zip` 后的 `金币记账本小程序/`）
-3. AppID 填自己的（只在电脑上看效果可保持默认 `touristappid` 游客模式）
+3. AppID 已预填 `wxffbbeca3b4f92d0c`，直接导入；首次需扫码登录该小程序的管理员/开发者微信
 
 详细说明见 [`miniprogram/README.md`](miniprogram/README.md)。
 

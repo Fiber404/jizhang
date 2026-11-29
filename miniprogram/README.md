@@ -7,11 +7,10 @@
 
 1. 打开 **微信开发者工具** → 左侧选「小程序」→ 点 **+（导入项目）**。
 2. 「目录」选择**本文件夹**（`miniprogram`，里面能看到 `project.config.json`）。
-3. 「AppID」这一栏：
-   - 只是想先跑起来看效果 → 点「测试号」或保持默认的 `touristappid`（游客模式，不能真机预览/上传）；
-   - 要真机预览、上传体验版 → 填你自己的小程序 AppID（[微信公众平台](https://mp.weixin.qq.com) → 开发管理 → 开发设置里复制）。
+3. 「AppID」这一栏已经预填好了你的 AppID **`wxffbbeca3b4f92d0c`**（写在 `project.config.json` 里），直接用即可；
+   想临时给没权限的人看效果，可以改成「测试号」或 `touristappid`（游客模式，不能真机预览/上传）。
 
-点「导入」后工具会自动 `npm` 无依赖编译，直接就能看到「今日」页。
+点「导入」后工具会自动编译（无 npm 依赖），直接就能看到「今日」页。
 
 > 如果没有开发者工具：到 [微信官方下载页](https://developers.weixin.qq.com/miniprogram/dev/devtools/download.html) 下「稳定版 Stable Build」。
 
@@ -77,7 +76,7 @@ node tools/check-bindings.mjs         # WXML 数据绑定 与 JS data/setKeys �
 
 ## 六、已知限制
 
-- **游客模式（touristappid）不能真机预览和上传**，要预览/发布必须换成自己的 AppID。
+- 小程序 AppID 已写成 `wxffbbeca3b4f92d0c`，导入后就是你的小程序项目；首次导入开发者工具需要你扫码登录该小程序的管理员/开发者微信。
 - 没有云开发后端：数据只在本机，卸载小程序或清缓存会丢，建议定期用「导出数据」备份。
 - 「导出数据」是复制到剪贴板而不是下载文件（小程序不开放普通文件写入）。
 - 图表用的是 `canvas type="2d"`，需要基础库 **2.9.0+**；开发者工具默认基础库都满足。
