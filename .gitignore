@@ -28,6 +28,12 @@ _chart.html
 _shot.html
 temp/edge-prof*/
 
+# 本机自动化验证留下的临时文件（截图/脚本/依赖）
+temp/automator/
+temp/mp-*.png
+temp/mp-verify.txt
+temp/patch-*.mjs
+
 # 系统文件
 .DS_Store
 Thumbs.db
