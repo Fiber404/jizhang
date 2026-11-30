@@ -12,6 +12,7 @@ const TIPS = [
 Page({
   data: {
     statusBar: 20,
+    menuRight: 96,
     tabIndex: 0,
     dateLabel: '',
     weekday: '',
@@ -26,6 +27,7 @@ Page({
     const app = getApp();
     this.setData({
       statusBar: app.globalData.statusBarHeight || 20,
+      menuRight: app.globalData.menuRight || 96,
       tip: TIPS[Math.floor(Math.random() * TIPS.length)]
     });
   },

@@ -3,6 +3,7 @@ const Store = require('../../utils/store.js');
 Page({
   data: {
     statusBar: 20,
+    menuRight: 96,
     type: 'expense',
     typeLabel: '支出',
     name: '',
@@ -18,6 +19,7 @@ Page({
     const type = (options && options.type) === 'income' ? 'income' : 'expense';
     this.setData({
       statusBar: app.globalData.statusBarHeight || 20,
+      menuRight: app.globalData.menuRight || 96,
       type: type,
       typeLabel: type === 'income' ? '收入' : '支出',
       icons: Store.PRESET_ICONS,

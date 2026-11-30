@@ -1,5 +1,5 @@
 <view class="page">
-  <view class="topbar" style="padding-top:{{statusBar}}px">
+  <view class="topbar" style="padding-top:{{statusBar}}px;padding-right:{{menuRight}}px">
     <view class="topbar-row">
       <view class="topbar-title">明细</view>
       <view class="month-nav">

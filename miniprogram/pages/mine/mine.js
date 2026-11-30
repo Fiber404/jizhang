@@ -4,6 +4,7 @@ const U = require('../../utils/util.js');
 Page({
   data: {
     statusBar: 20,
+    menuRight: 96,
     budgetText: '未设置',
     version: '3.0',
     recordCount: 0
@@ -13,6 +14,7 @@ Page({
     const app = getApp();
     this.setData({
       statusBar: app.globalData.statusBarHeight || 20,
+      menuRight: app.globalData.menuRight || 96,
       version: app.globalData.version || '3.0'
     });
   },

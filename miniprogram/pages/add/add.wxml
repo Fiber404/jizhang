@@ -1,5 +1,5 @@
 <view class="page page-add">
-  <view class="topbar" style="padding-top:{{statusBar}}px">
+  <view class="topbar" style="padding-top:{{statusBar}}px;padding-right:{{menuRight}}px">
     <view class="topbar-row">
       <view class="topbar-title">{{editingId ? '编辑记账' : '记一笔'}}</view>
     </view>

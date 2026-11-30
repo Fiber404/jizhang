@@ -18,8 +18,12 @@ if (!fs.existsSync(src)) {
 fs.rmSync(stage, { recursive: true, force: true });
 fs.mkdirSync(inner, { recursive: true });
 
+// 本机私有配置不打进包里（微信开发者工具会自己生成）
+const SKIP = new Set(['project.private.config.json']);
+
 function copyDir(from, to) {
   for (const name of fs.readdirSync(from)) {
+    if (SKIP.has(name)) continue;
     const s = path.join(from, name);
     const t = path.join(to, name);
     const st = fs.statSync(s);

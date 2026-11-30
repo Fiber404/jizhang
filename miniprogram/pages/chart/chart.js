@@ -5,6 +5,7 @@ const Charts = require('../../utils/charts.js');
 Page({
   data: {
     statusBar: 20,
+    menuRight: 96,
     viewMonth: '',
     monthLabel: '',
     // 预算
@@ -43,7 +44,6 @@ Page({
   lineData: [],
   lineGeom: null,
   lineCanvas: null,
-  donutCanvas: null,
   touchStartX: 0,
   touchMoved: false,
 
@@ -51,6 +51,7 @@ Page({
     const app = getApp();
     this.setData({
       statusBar: app.globalData.statusBarHeight || 20,
+      menuRight: app.globalData.menuRight || 96,
       viewMonth: U.currentMonth()
     });
   },
@@ -61,6 +62,13 @@ Page({
       this.getTabBar().setData({ selected: 3 });
     }
     this.refresh();
+  },
+
+  onReady() {
+    // 首屏渲染完成后再确认一次画布尺寸，避免拿到 0 尺寸导致折线错位
+    if (this.lineData && this.lineData.length) {
+      this.ensureLineCanvas(() => this.drawLine());
+    }
   },
 
   // ---------- 数据 ----------
@@ -176,6 +184,7 @@ Page({
       balanceRate: rate === null ? '' : rate + '%',
       centerLabel: type === 'expense' ? '本月支出' : '本月收入',
       centerValue: U.fmtMoney(total),
+      donutBg: Charts.donutGradient(items, total),
       legend: legend,
       legendEmpty: '本月还没有' + (type === 'expense' ? '支出' : '收入') + '记录',
       bars: bars,
@@ -183,7 +192,6 @@ Page({
     }, () => {
       this.updateTip();
       this.ensureLineCanvas(() => this.drawLine());
-      this.ensureDonutCanvas();
     });
   },
 
@@ -221,31 +229,10 @@ Page({
     });
   },
 
-  ensureDonutCanvas() {
-    if (this.donutCanvas) {
-      this.drawDonut();
-      return;
-    }
-    Charts.setupCanvas(this, '#donutCanvas').then((c) => {
-      this.donutCanvas = c;
-      this.drawDonut();
-    });
-  },
-
   drawLine() {
     const c = this.lineCanvas;
     if (!c || !this.lineData.length) return;
     this.lineGeom = Charts.drawLine(c.ctx, c.width, c.height, this.lineData, this.data.lineMode, this.highlight);
-  },
-
-  drawDonut() {
-    const c = this.donutCanvas;
-    if (!c) return;
-    const type = this.data.chartType;
-    const sum = Store.summary(this.data.viewMonth);
-    const total = type === 'expense' ? sum.expense : sum.income;
-    const items = this.categoryBreakdown(this.data.viewMonth, type);
-    Charts.drawDonut(c.ctx, c.width, c.height, items, total);
   },
 
   // ---------- 交互 ----------

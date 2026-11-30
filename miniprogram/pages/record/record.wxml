@@ -1,5 +1,5 @@
 <view class="page">
-  <view class="navbar" style="padding-top:{{statusBar}}px">
+  <view class="navbar" style="padding-top:{{statusBar}}px;padding-right:{{menuRight}}px">
     <view class="nav-back" bindtap="goBack">‹</view>
     <view class="nav-title">账单详情</view>
   </view>

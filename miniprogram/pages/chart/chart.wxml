@@ -1,5 +1,5 @@
-<view class="page">
-  <view class="topbar" style="padding-top:{{statusBar}}px">
+<view class="page chart-page">
+  <view class="topbar" style="padding-top:{{statusBar}}px;padding-right:{{menuRight}}px">
     <view class="topbar-row">
       <view class="topbar-title">统计</view>
       <view class="month-nav">
@@ -10,7 +10,7 @@
     </view>
   </view>
 
-  <scroll-view class="view" scroll-y enable-flex>
+  <view class="view chart-view">
     <!-- 预算 -->
     <view wx:if="{{budgetShow}}" class="card budget-card">
       <view class="budget-top">
@@ -75,10 +75,11 @@
       </view>
 
       <view class="donut-wrap">
-        <canvas type="2d" id="donutCanvas" class="donut-canvas"></canvas>
-        <view class="donut-center">
-          <text class="dc-label">{{centerLabel}}</text>
-          <text class="dc-val">¥{{centerValue}}</text>
+        <view class="donut-ring" style="background:{{donutBg}}">
+          <view class="donut-hole">
+            <text class="dc-label">{{centerLabel}}</text>
+            <text class="dc-val">¥{{centerValue}}</text>
+          </view>
         </view>
       </view>
 
@@ -112,5 +113,5 @@
     </view>
 
     <view class="view-pad"></view>
-  </scroll-view>
+  </view>
 </view>

@@ -114,7 +114,16 @@ Store.replaceAll(parsed);
 eq('导入后恢复 3 条', Store.getRecords().length, 3);
 eq('导入后预算恢复', Store.getSettings().budget, 500000);
 
-// 7. 金额工具
+// 7. 环形图画法（conic-gradient，替代 canvas）
+eq(
+  'donutGradient 两段',
+  Charts.donutGradient([{ value: 3000, color: '#52B9E8' }, { value: 7000, color: '#EF5350' }], 10000),
+  'conic-gradient(#52B9E8 0.00% 30.00%, #EF5350 30.00% 100.00%)'
+);
+eq('donutGradient 空数据兜底', Charts.donutGradient([], 0), '#EDF0F8');
+eq('donutGradient 全零兜底', Charts.donutGradient([{ value: 0, color: '#52B9E8' }], 0), '#EDF0F8');
+
+// 8. 金额工具
 eq('strToCents 12.5', U.strToCents('12.5'), 1250);
 eq('strToCents 0.07', U.strToCents('0.07'), 7);
 eq('strToCents 空串', U.strToCents(''), 0);

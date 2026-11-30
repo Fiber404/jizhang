@@ -5,6 +5,7 @@ const V = require('../../utils/view.js');
 Page({
   data: {
     statusBar: 20,
+    menuRight: 96,
     viewMonth: '',
     monthLabel: '',
     weekLabels: ['一', '二', '三', '四', '五', '六', '日'],
@@ -18,6 +19,7 @@ Page({
     const app = getApp();
     this.setData({
       statusBar: app.globalData.statusBarHeight || 20,
+      menuRight: app.globalData.menuRight || 96,
       viewMonth: U.currentMonth(),
       selectedDate: U.today()
     });

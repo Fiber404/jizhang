@@ -222,6 +222,22 @@ function drawLine(ctx, W, H, data, mode, highlight) {
 }
 
 // 环形图：items = [{value, color}]
+// 小程序里 canvas 是原生组件，放在 scroll-view 里会浮在页面上且不跟随滚动，
+// 所以环形图改用 CSS conic-gradient 绘制，这里只负责生成渐变字符串
+function donutGradient(items, total) {
+  const list = (items || []).filter(function (it) { return it.value > 0; });
+  if (!total || total <= 0 || !list.length) return '#EDF0F8';
+  const stops = [];
+  let acc = 0;
+  list.forEach(function (it) {
+    const from = (acc / total) * 100;
+    acc += it.value;
+    const to = (acc / total) * 100;
+    stops.push(it.color + ' ' + from.toFixed(2) + '% ' + to.toFixed(2) + '%');
+  });
+  return 'conic-gradient(' + stops.join(', ') + ')';
+}
+
 function drawDonut(ctx, W, H, items, total) {
   const cx = W / 2;
   const cy = H / 2;
@@ -254,7 +270,9 @@ function drawDonut(ctx, W, H, items, total) {
 }
 
 // 获取 canvas 节点并按 DPR 初始化（返回 Promise）
-function setupCanvas(scope, selector) {
+// 首屏刚 setData 完时可能拿不到尺寸，这里带重试
+function setupCanvas(scope, selector, attempt) {
+  const tryTimes = attempt || 0;
   return new Promise(function (resolve) {
     wx.createSelectorQuery()
       .in(scope)
@@ -262,7 +280,13 @@ function setupCanvas(scope, selector) {
       .fields({ node: true, size: true })
       .exec(function (res) {
         const r = res && res[0];
-        if (!r || !r.node) {
+        if (!r || !r.node || !r.width || !r.height) {
+          if (tryTimes < 5) {
+            setTimeout(function () {
+              setupCanvas(scope, selector, tryTimes + 1).then(resolve);
+            }, 60);
+            return;
+          }
           resolve(null);
           return;
         }
@@ -292,6 +316,7 @@ module.exports = {
   lineGeometry: lineGeometry,
   drawLine: drawLine,
   drawDonut: drawDonut,
+  donutGradient: donutGradient,
   setupCanvas: setupCanvas,
   LINE_COLORS: LINE_COLORS
 };

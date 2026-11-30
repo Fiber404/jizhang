@@ -1,3 +1,17 @@
+/* 图表页：canvas 是原生组件，不能放在 scroll-view 里（不会被裁剪、也不跟随滚动），
+   所以本页改成页面原生滚动 */
+.page.chart-page {
+  height: auto;
+  min-height: 100vh;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.chart-view {
+  flex: 0 0 auto;
+  height: auto;
+  overflow: visible;
+}
+
 /* 图表页 */
 .budget-card {
   margin-top: 14rpx;
@@ -193,31 +207,36 @@
   margin: 10rpx auto 26rpx;
 }
 
-.donut-canvas {
-  width: 380rpx;
-  height: 380rpx;
+/* 用 conic-gradient 画环，避免 canvas 原生组件在滚动/层级上的坑 */
+.donut-ring {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #EDF0F8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.donut-center {
-  position: absolute;
-  left: 0;
-  top: 0;
-  right: 0;
-  bottom: 0;
+.donut-hole {
+  width: 62%;
+  height: 62%;
+  border-radius: 50%;
+  background: var(--card);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 6rpx;
-  pointer-events: none;
+  box-shadow: inset 0 0 0 2rpx rgba(42, 59, 107, 0.04);
 }
 
-.donut-center .dc-label {
+.donut-hole .dc-label {
   font-size: 24rpx;
   color: var(--ink-2);
 }
 
-.donut-center .dc-val {
+.donut-hole .dc-val {
   font-size: 38rpx;
   font-weight: 800;
 }

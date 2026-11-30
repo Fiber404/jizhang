@@ -3,13 +3,14 @@ const Store = require('../../utils/store.js');
 Page({
   data: {
     statusBar: 20,
+    menuRight: 96,
     text: '',
     count: 0
   },
 
   onLoad() {
     const app = getApp();
-    this.setData({ statusBar: app.globalData.statusBarHeight || 20 });
+    this.setData({ statusBar: app.globalData.statusBarHeight || 20, menuRight: app.globalData.menuRight || 96 });
   },
 
   onShow() {

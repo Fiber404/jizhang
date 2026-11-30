@@ -5,6 +5,7 @@ const V = require('../../utils/view.js');
 Page({
   data: {
     statusBar: 20,
+    menuRight: 96,
     type: 'expense',
     cats: [],
     selectedCategory: '',
@@ -20,6 +21,7 @@ Page({
     const app = getApp();
     this.setData({
       statusBar: app.globalData.statusBarHeight || 20,
+      menuRight: app.globalData.menuRight || 96,
       date: U.today()
     });
     if (options && options.id) {

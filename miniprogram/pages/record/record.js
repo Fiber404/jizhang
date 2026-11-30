@@ -4,6 +4,7 @@ const U = require('../../utils/util.js');
 Page({
   data: {
     statusBar: 20,
+    menuRight: 96,
     found: false,
     icon: '',
     bg: '',
@@ -19,6 +20,7 @@ Page({
     const app = getApp();
     this.setData({
       statusBar: app.globalData.statusBarHeight || 20,
+      menuRight: app.globalData.menuRight || 96,
       id: (options && options.id) || ''
     });
     this.refresh();
