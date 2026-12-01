@@ -4,13 +4,23 @@ Page({
   data: {
     statusBar: 20,
     menuRight: 96,
+    mode: 'import',
     text: '',
     count: 0
   },
 
-  onLoad() {
+  onLoad(options) {
     const app = getApp();
-    this.setData({ statusBar: app.globalData.statusBarHeight || 20, menuRight: app.globalData.menuRight || 96 });
+    const mode = options && options.mode === 'export' ? 'export' : 'import';
+    this.setData({
+      statusBar: app.globalData.statusBarHeight || 20,
+      menuRight: app.globalData.menuRight || 96,
+      mode: mode
+    });
+    if (mode === 'export') {
+      // 导出模式：直接把备份 JSON 展示出来，用户长按全选复制（不调用剪贴板接口）
+      this.setData({ text: Store.exportJSON(), count: Store.getRecords().length });
+    }
   },
 
   onShow() {
@@ -19,12 +29,6 @@ Page({
 
   onInput(e) {
     this.setData({ text: e.detail.value });
-  },
-
-  pasteCurrent() {
-    const json = Store.exportJSON();
-    this.setData({ text: json });
-    wx.showToast({ title: '已填入当前数据', icon: 'none' });
   },
 
   importData() {

@@ -1,9 +1,14 @@
-/* 导入数据 */
+/* 导入 / 导出数据 */
 .bk-tip {
   font-size: 26rpx;
   color: var(--ink-2);
   line-height: 1.7;
   margin-bottom: 22rpx;
+}
+
+.bk-strong {
+  color: var(--primary);
+  font-weight: 600;
 }
 
 .bk-input {

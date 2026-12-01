@@ -59,22 +59,8 @@ Page({
   },
 
   exportData() {
-    const json = Store.exportJSON();
-    const date = U.today().replace(/-/g, '');
-    wx.setClipboardData({
-      data: json,
-      success: () => {
-        wx.showModal({
-          title: '已复制备份内容',
-          content: '备份 JSON（' + Store.getRecords().length + ' 条记录，' + date + '）已复制到剪贴板，粘贴到笔记或发给自己保存即可。',
-          showCancel: false,
-          confirmText: '知道了'
-        });
-      },
-      fail: () => {
-        wx.showToast({ title: '复制失败', icon: 'none' });
-      }
-    });
+    // 不调用剪贴板接口：改为在「导出数据」页里展示 JSON，由用户长按自行复制
+    wx.navigateTo({ url: '/pages/backup/backup?mode=export' });
   },
 
   goBackup() {
