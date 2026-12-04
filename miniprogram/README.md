@@ -49,7 +49,7 @@ miniprogram/
 | 本地存储 | `localStorage` `jingyu-chazhang-v1` | `wx.getStorageSync`，**同一个 key**，数据模型完全一致 |
 | 页面切换 | 单页 5 tab | 5 个 tabBar 页 + 4 个二级页 |
 | 图表 | SVG 折线 / 环形 | Canvas 2D（`type="2d"` + dpr 适配） |
-| 导出数据 | 下载 `.json` 文件 | 在「导出数据」页展示 JSON，长按复制（不调用剪贴板接口，无需隐私授权） |
+| 导出数据 | 下载 `.json` 文件 | 一键复制到剪贴板（需在隐私指引声明「读取你的剪切板」） |
 | 导入数据 | 选文件读取 | 粘贴 JSON 到「导入数据」页 |
 | 预算设置 | 输入框 | `wx.showModal({ editable: true })` |
 
@@ -78,5 +78,5 @@ node tools/check-bindings.mjs         # WXML 数据绑定 与 JS data/setKeys �
 
 - 小程序 AppID 已写成 `wxffbbeca3b4f92d0c`，导入后就是你的小程序项目；首次导入开发者工具需要你扫码登录该小程序的管理员/开发者微信。
 - 没有云开发后端：数据只在本机，卸载小程序或清缓存会丢，建议定期用「导出数据」备份。
-- 「导出数据」是把 JSON 展示在页面里由你长按复制，不是下载文件；这样整个小程序不调用任何隐私接口，提审时「用户隐私保护指引」可以选「未采集用户隐私」。
+- 「导出数据」= 一键把备份内容复制到剪贴板（粘贴到备忘录/收藏即可），「导入数据」= 一键从剪贴板读取并恢复；因为用到 `wx.setClipboardData` / `wx.getClipboardData`，**必须在微信后台「用户隐私保护指引」里勾选并声明「读取你的剪切板」**（用途写“导出/导入本地账目备份，仅在你点击按钮时读取，不上传”），否则调用会返回 `fail api scope is not declared in the privacy agreement`，提审时也必须选「采集用户隐私」。
 - 图表用的是 `canvas type="2d"`，需要基础库 **2.9.0+**；开发者工具默认基础库都满足。

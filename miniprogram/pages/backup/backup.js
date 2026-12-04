@@ -31,6 +31,40 @@ Page({
     this.setData({ text: e.detail.value });
   },
 
+  // 一键：读取剪贴板里的备份内容并直接导入
+  pasteFromClipboard() {
+    const that = this;
+    wx.getClipboardData({
+      success: function (res) {
+        const txt = (res.data || '').trim();
+        if (!txt) {
+          wx.showToast({ title: '剪贴板是空的', icon: 'none' });
+          return;
+        }
+        that.setData({ text: txt });
+        that.importData();
+      },
+      fail: function () {
+        wx.showToast({ title: '读取剪贴板失败', icon: 'none' });
+      }
+    });
+  },
+
+  // 一键：把当前账目复制到剪贴板（导出页用）
+  copyOut() {
+    wx.setClipboardData({
+      data: Store.exportJSON(),
+      success: function () {
+        wx.showModal({
+          title: '备份已复制',
+          content: '粘贴到备忘录、微信收藏或发给自己即可保存。',
+          showCancel: false,
+          confirmText: '知道了'
+        });
+      }
+    });
+  },
+
   importData() {
     const raw = (this.data.text || '').trim();
     if (!raw) {

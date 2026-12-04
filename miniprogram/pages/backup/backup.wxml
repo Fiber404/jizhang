@@ -8,7 +8,7 @@
     <block wx:if="{{mode === 'export'}}">
       <view class="card">
         <view class="bk-tip">
-          下面是本机全部账目的备份内容（{{count}} 条记录）。<text class="bk-strong">长按文本框 → 全选 → 复制</text>，粘贴到备忘录或发给自己保存即可。
+          本机共 <text class="bk-strong">{{count}}</text> 条记录。点下面的「复制备份内容」按钮，粘贴到备忘录、微信收藏或发给自己即可保存。
         </view>
         <textarea
           class="bk-input"
@@ -16,9 +16,12 @@
           maxlength="-1"
         />
       </view>
+
+      <view class="btn-primary bk-import" bindtap="copyOut">复制备份内容</view>
+
       <view class="bk-note">
         · 备份内容只含本地记录，不含任何账号信息<br />
-        · 需要恢复时，在「我的 → 导入数据」里粘贴这段内容
+        · 需要恢复时，在「我的 → 导入数据」点「从剪贴板导入」
       </view>
       <view class="view-pad"></view>
     </block>
@@ -26,8 +29,10 @@
     <block wx:else>
       <view class="card">
         <view class="bk-tip">
-          把备份的 JSON 内容粘贴到下面，点「导入」即可恢复。当前本机有 {{count}} 条记录，导入会覆盖现有数据。
+          先在「导出数据」里点「复制备份内容」，回到这里点下面的按钮即可一键恢复。当前本机有 <text class="bk-strong">{{count}}</text> 条记录，导入会覆盖现有数据。
         </view>
+        <view class="btn-primary bk-paste" bindtap="pasteFromClipboard">从剪贴板导入</view>
+        <view class="bk-or">或手动把备份内容粘贴到下面</view>
         <textarea
           class="bk-input"
           value="{{text}}"
@@ -43,7 +48,7 @@
       <view class="btn-primary bk-import" bindtap="importData">导入</view>
 
       <view class="bk-note">
-        · 备份内容来源：「我的 → 导出数据」里长按复制的那段文字<br />
+        · 备份内容来源：「我的 → 导出数据」复制的文字<br />
         · 备份内容只含本地记录，不含任何账号信息
       </view>
       <view class="view-pad"></view>

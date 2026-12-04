@@ -59,8 +59,26 @@ Page({
   },
 
   exportData() {
-    // 不调用剪贴板接口：改为在「导出数据」页里展示 JSON，由用户长按自行复制
-    wx.navigateTo({ url: '/pages/backup/backup?mode=export' });
+    const json = Store.exportJSON();
+    const n = Store.getRecords().length;
+    wx.setClipboardData({
+      data: json,
+      success: () => {
+        // 系统自带“内容已复制”提示，等它消失再弹说明，避免两层提示叠在一起
+        setTimeout(() => {
+          wx.showModal({
+            title: '备份已复制',
+            content: n + ' 条记录已复制到剪贴板。粘贴到备忘录、微信收藏或发给自己即可保存；需要恢复时，在「导入数据」点「从剪贴板导入」即可。',
+            showCancel: false,
+            confirmText: '知道了'
+          });
+        }, 1200);
+      },
+      fail: () => {
+        // 万一复制被系统限制，退回手动复制页
+        wx.navigateTo({ url: '/pages/backup/backup?mode=export' });
+      }
+    });
   },
 
   goBackup() {

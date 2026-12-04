@@ -43,6 +43,20 @@
   border-radius: 999rpx;
 }
 
+.bk-paste {
+  margin: 8rpx 0 0;
+  text-align: center;
+  padding: 28rpx 0;
+  border-radius: 999rpx;
+}
+
+.bk-or {
+  margin: 30rpx 0 16rpx;
+  text-align: center;
+  font-size: 24rpx;
+  color: var(--ink-3);
+}
+
 .bk-note {
   font-size: 22rpx;
   color: var(--ink-3);
