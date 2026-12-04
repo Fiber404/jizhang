@@ -1,5 +1,5 @@
 /* 金币记账本 Service Worker —— 离线缓存 */
-const CACHE = 'jingyu-chazhang-v4';
+const CACHE = 'jingyu-chazhang-v5';
 const ASSETS = [
   './',
   './index.html',

@@ -118,8 +118,15 @@ const App = {
     'newcat-color'(el) { this.state.newCat.color = el.dataset.color; this.renderNewCat(); },
     'newcat-save'() { this.saveNewCat(); },
     'newcat-cancel'() { this.renderCatMgr(); },
-    export() { this.exportData(); },
-    import() { const f = document.getElementById('import-file'); if (f) f.click(); },
+    export() { this.openExportSheet(); },
+    import() { this.openImportSheet(); },
+    'io-share'() { this.shareBackup(); },
+    'io-copy'() { this.copyBackup(); },
+    'io-download'() { this.downloadBackup(); },
+    'io-file'() { const f = document.getElementById('import-file'); if (f) f.click(); },
+    'io-clipread'() { this.readClipboard(); },
+    'io-paste'() { this.openPasteBox(); },
+    'paste-ok'() { const el = document.getElementById('paste-input'); this.applyBackupText(el ? el.value : ''); },
     clear() { this.askClear(); },
     'confirm-ok'() {
       const cb = this.state.confirmCb;
@@ -692,7 +699,7 @@ const App = {
         <div class="menu-item danger" data-action="clear"><span class="mi-ico">🗑️</span>清空全部数据<span class="mi-arrow">›</span></div>
       </div>
       <input id="import-file" type="file" accept="application/json,.json" hidden>
-      <div class="about">金币记账本 · v3.0<br>数据仅保存在本机，请定期导出备份</div>
+      <div class="about">金币记账本 · v3.1<br>数据仅保存在本机，请定期导出备份</div>
     `;
   },
 
@@ -844,33 +851,245 @@ const App = {
     });
   },
 
-  // ---------- 数据 ----------
-  exportData() {
+  // ---------- 数据备份 ----------
+  backupPayload() {
     const json = Store.exportJSON();
-    const date = U.today().replace(/-/g, '');
-    U.download(`金币记账本备份-${date}.json`, json, 'application/json');
+    const count = Store.getRecords().length;
+    const name = `金币记账本备份-${U.today().replace(/-/g, '')}.json`;
+    return { json, count, name };
+  },
+
+  backupFile() {
+    const { json, name } = this.backupPayload();
+    try {
+      return new File([json], name, { type: 'application/json' });
+    } catch (e) {
+      return null;
+    }
+  },
+
+  // 剪贴板 API 在某些 WebView 里既不成功也不报错（一直挂起），加超时兜底
+  withTimeout(promise, ms) {
+    return Promise.race([
+      promise,
+      new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), ms))
+    ]);
+  },
+
+  // Capacitor 原生插件（只有装在手机上的 App 里才有）
+  capPlugin(name) {
+    const cap = window.Capacitor;
+    return (cap && cap.Plugins && cap.Plugins[name]) || null;
+  },
+
+  b64(text) {
+    const bytes = new TextEncoder().encode(text);
+    let bin = '';
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  },
+
+  // 导出：先让用户选一种最顺手的保存方式
+  openExportSheet() {
+    const { count } = this.backupPayload();
+    const native = !!this.capPlugin('Backup');
+    const webShare = !!navigator.share;
+    const rows = [];
+    if (native || webShare) {
+      rows.push(`<button class="io-btn primary" data-action="io-share"><span class="io-ico">📲</span>分享备份文件<span class="io-sub">发到微信「文件传输助手」或存到手机</span></button>`);
+    }
+    rows.push(`<button class="io-btn" data-action="io-copy"><span class="io-ico">📋</span>复制备份内容<span class="io-sub">粘贴到备忘录、聊天窗口保存</span></button>`);
+    rows.push(`<button class="io-btn" data-action="io-download"><span class="io-ico">💾</span>${native ? '保存到手机' : '保存为文件'}<span class="io-sub">${native ? '存到手机的「下载」目录' : '存到浏览器的下载目录'}</span></button>`);
+
+    const overlay = document.getElementById('overlay');
+    overlay.innerHTML = `<div class="sheet io-sheet">
+      <div class="sheet-handle"></div>
+      <div class="io-title">备份数据</div>
+      <div class="io-desc">本机共 <b>${count}</b> 条记录，选一种保存方式：</div>
+      <div class="io-actions">${rows.join('')}</div>
+      <button class="io-cancel" data-action="sheet-close">取消</button>
+    </div>`;
+    overlay.hidden = false;
+  },
+
+  // 导入：剪贴板 / 文件 / 手动粘贴三选一
+  openImportSheet() {
+    const count = Store.getRecords().length;
+    const canRead = !!(this.capPlugin('Backup') || (navigator.clipboard && navigator.clipboard.readText));
+    const rows = [];
+    if (canRead) {
+      rows.push(`<button class="io-btn primary" data-action="io-clipread"><span class="io-ico">📋</span>从剪贴板导入<span class="io-sub">读取刚才复制的备份内容</span></button>`);
+    }
+    rows.push(`<button class="io-btn" data-action="io-file"><span class="io-ico">📁</span>选择备份文件<span class="io-sub">.json 备份文件</span></button>`);
+    rows.push(`<button class="io-btn" data-action="io-paste"><span class="io-ico">✏️</span>粘贴备份内容<span class="io-sub">手动粘贴文本</span></button>`);
+
+    const overlay = document.getElementById('overlay');
+    overlay.innerHTML = `<div class="sheet io-sheet">
+      <div class="sheet-handle"></div>
+      <div class="io-title">恢复备份</div>
+      <div class="io-desc">当前有 <b>${count}</b> 条记录，导入会用备份内容<b>覆盖</b>现有数据：</div>
+      <div class="io-actions">${rows.join('')}</div>
+      <button class="io-cancel" data-action="sheet-close">取消</button>
+    </div>`;
+    overlay.hidden = false;
+  },
+
+  async shareBackup() {
+    const { json, name } = this.backupPayload();
+    const plug = this.capPlugin('Backup');
+
+    // 1) 手机 App：原生插件写缓存文件 + 系统分享面板
+    if (plug) {
+      try {
+        await plug.shareFile({ data: this.b64(json), name });
+        this.closeOverlay();
+        return;
+      } catch (e) { /* 落到 Web 方案 */ }
+    }
+
+    // 2) 浏览器（Chrome / Edge 手机版）：Web Share API
+    const file = this.backupFile();
+    if (navigator.share && file) {
+      try {
+        await navigator.share({ files: [file], title: '金币记账本备份' });
+        this.closeOverlay();
+        return;
+      } catch (e) {
+        if (e && e.name === 'AbortError') return;
+      }
+    }
+
+    this.toast('当前环境不支持分享，可改用「复制备份内容」');
+  },
+
+  async copyBackup() {
+    const { json } = this.backupPayload();
+    const done = () => {
+      this.closeOverlay();
+      this.toast('已复制备份内容');
+    };
+    const clip = this.capPlugin('Backup');
+
+    // 1) 手机 App：原生剪贴板
+    if (clip) {
+      try {
+        await clip.copy({ text: json });
+        done();
+        return;
+      } catch (e) { /* 落到 Web 方案 */ }
+    }
+
+    // 2) 浏览器：异步剪贴板 API
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await this.withTimeout(navigator.clipboard.writeText(json), 1500);
+        done();
+        return;
+      }
+    } catch (e) { /* 走下面的降级方案 */ }
+
+    // 降级：临时 textarea + execCommand（老 WebView 也能用）
+    const ta = document.createElement('textarea');
+    ta.value = json;
+    ta.setAttribute('readonly', 'readonly');
+    ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, json.length);
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    if (ok) done();
+    else this.toast('复制失败，可改用「保存为文件」');
+  },
+
+  async downloadBackup() {
+    const { json, name } = this.backupPayload();
+    const plug = this.capPlugin('Backup');
+
+    // 手机 App：原生写入系统「下载」目录
+    if (plug) {
+      try {
+        const res = await plug.saveFile({ data: this.b64(json), name });
+        this.closeOverlay();
+        this.toast('已保存到「' + ((res && res.path) || name) + '」');
+        return;
+      } catch (e) {
+        this.shareBackup();
+        return;
+      }
+    }
+
+    U.download(name, json, 'application/json');
+    this.closeOverlay();
     this.toast('已导出备份文件');
+  },
+
+  async readClipboard() {
+    const clip = this.capPlugin('Backup');
+
+    // 1) 手机 App：原生剪贴板
+    if (clip) {
+      try {
+        const res = await clip.read();
+        this.applyBackupText(res && res.value);
+        return;
+      } catch (e) { /* 落到 Web 方案 */ }
+    }
+
+    // 2) 浏览器
+    if (!(navigator.clipboard && navigator.clipboard.readText)) {
+      this.toast('当前环境不支持读取剪贴板');
+      return;
+    }
+    try {
+      const txt = await this.withTimeout(navigator.clipboard.readText(), 2000);
+      this.applyBackupText(txt);
+    } catch (e) {
+      this.toast('读取失败，可改用「粘贴备份内容」');
+    }
+  },
+
+  openPasteBox() {
+    const overlay = document.getElementById('overlay');
+    overlay.innerHTML = `<div class="confirm-box">
+      <div class="confirm-title">粘贴备份内容</div>
+      <div class="confirm-msg">把之前复制的备份内容粘到下面，点「导入」</div>
+      <textarea id="paste-input" class="paste-input" placeholder='{"records":[...],"settings":{...}}'></textarea>
+      <div class="confirm-actions">
+        <button class="confirm-cancel" data-action="sheet-close">取消</button>
+        <button class="confirm-ok" data-action="paste-ok" style="background:var(--primary)">导入</button>
+      </div>
+    </div>`;
+    overlay.hidden = false;
+  },
+
+  applyBackupText(text) {
+    const raw = (text || '').trim();
+    if (!raw) { this.toast('内容为空'); return; }
+    let data;
+    try {
+      data = JSON.parse(raw);
+    } catch (e) {
+      this.toast('内容不是有效的备份格式');
+      return;
+    }
+    if (!data || !Array.isArray(data.records)) { this.toast('内容不是有效的备份格式'); return; }
+    this.confirmBox('导入数据？', `将导入 ${data.records.length} 条记录，并覆盖现有数据`, '导入', () => {
+      Store.replaceAll(data);
+      this.toast('导入成功');
+      this.state.viewMonth = U.currentMonth();
+      this.state.selectedDate = U.today();
+      this.render();
+    });
   },
 
   handleImport(input) {
     const file = input.files && input.files[0];
     if (!file) return;
     const reader = new FileReader();
-    reader.onload = () => {
-      try {
-        const data = JSON.parse(reader.result);
-        if (!data || !Array.isArray(data.records)) throw new Error('bad');
-        this.confirmBox('导入数据？', `将导入 ${data.records.length} 条记录，并覆盖现有数据`, '导入', () => {
-          Store.replaceAll(data);
-          this.toast('导入成功');
-          this.state.viewMonth = U.currentMonth();
-          this.state.selectedDate = U.today();
-          this.render();
-        });
-      } catch (e) {
-        this.toast('文件格式不正确');
-      }
-    };
+    reader.onload = () => this.applyBackupText(reader.result);
+    reader.onerror = () => this.toast('读取文件失败');
     reader.readAsText(file);
     input.value = '';
   },

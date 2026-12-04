@@ -46,3 +46,7 @@ miniprogram/project.private.config.json
 # 提交信息临时文件
 .git-commit-msg.txt
 temp/.commit-msg.txt
+temp/build-*.log
+temp/capjar.jar
+temp/*.jar
+_io*.html
